@@ -1,6 +1,10 @@
 def handle_command(command):
 
     command = command.lower().strip()
+    command = " ".join(command.split())
+
+    if not command:
+        return "Please enter a command."
 
     # Greeting commands
     greetings = ["hello", "hi", "hey", "hey optimus",
@@ -10,7 +14,7 @@ def handle_command(command):
         return "Hello! I am OPTIMUS. How can I help you?"
 
     # Identity
-    elif command in ["who are you", "introduce yourself"]:
+    elif command in ["who are you", "introduce yourself", "who are you optimus"]:
         return "I am OPTIMUS, your personal AI assistant."
 
     # Capabilities
@@ -26,9 +30,9 @@ More capabilities are coming soon!
 """
 
     # Shutdown
-    elif command in ["exit", "quit", "shutdown", "goodbye"]:
+    elif command in ["exit", "quit", "shutdown", "goodbye", "bye","stop"]:
         return "shutdown"
 
     # Unknown commands
     else:
-        return "I don't understand that command yet."
+        return f"I don't understand the command '{command}' yet."
